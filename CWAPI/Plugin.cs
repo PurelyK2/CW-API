@@ -80,3 +80,17 @@ public class Plugin : BaseUnityPlugin
         Console.Instance.UpdateConsole();
     }
 }
+
+/* BUG REPORT!!!
+
+ * Challenges Say VanillaCompleted / x 
+ * Item Pools Break
+*/
+
+/* FEATURES
+ * Make LoadSprite generic for any file string
+ * Make Custom Curse Types
+ * Make Custom Shop Bias Types
+ * Make Custom Buttons Be A Single Function
+ * Make Coroutine Host
+*/

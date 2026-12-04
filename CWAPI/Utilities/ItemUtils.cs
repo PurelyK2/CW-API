@@ -103,7 +103,7 @@ public static class ItemUtils
     }
 
     /// Adding an item automatically adds it to the pools
-    [HarmonyPatch(typeof(ItemPools), "AddItemsToPools", new System.Type[] { typeof(List<System.Type>) })]
+    //[HarmonyPatch(typeof(ItemPools), "AddItemsToPools", new System.Type[] { typeof(List<System.Type>) })]
     public static class AddItemsToPools_Patch
     {
         public static void Prefix(ref List<System.Type> itemTypes, ref List<System.Type> ____unlockedItemsTypes, ref List<System.Type> ____lockedItems)
