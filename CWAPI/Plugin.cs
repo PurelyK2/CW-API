@@ -17,7 +17,7 @@ namespace CWAPI;
 
 // Settings Menu Adjustments (For Modded Settings)
 
-[BepInPlugin("Purely_K2.CursedAPI", "Cursed Words API", "0.1.0")]
+[BepInPlugin("Purely_K2.CursedAPI", "Cursed Words API", "0.2.0")]
 public class Plugin : BaseUnityPlugin
 {
     public static Plugin Instance;
