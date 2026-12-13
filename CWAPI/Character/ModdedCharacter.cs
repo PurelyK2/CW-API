@@ -79,7 +79,7 @@ public abstract class ModdedCharacter : Character
                 GameObject newTile = GameObject.Instantiate(tilePrefab, tileParent.transform, false);
 
                 CharacterSelectTile charSelectTile = newTile.GetComponentInChildren<CharacterSelectTile>();
-                charSelectTile.Populate(moddedCharacter, true, true);
+                charSelectTile.Populate(moddedCharacter, moddedCharacter, true, true);
 
                 allTiles.Add(charSelectTile);
             }

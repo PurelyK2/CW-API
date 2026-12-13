@@ -135,7 +135,7 @@ public abstract class ModdedTileType
     }
 
     // Add Tile Type Game Object To List
-    [HarmonyPatch(typeof(TileObject), "Populate", new Type[] { typeof(Tile), typeof(bool) })]
+    [HarmonyPatch(typeof(TileObject), "Populate",  new System.Type[] { typeof(bool), typeof(Tile), typeof(bool) })]
     public static class CorrectlyPopulateModdedTile
     {
         static Dictionary<TileObject, GameObject> normalGlitchMeshes = new Dictionary<TileObject, GameObject>();
@@ -339,7 +339,7 @@ public abstract class ModdedTileType
         }
     }
 
-    [HarmonyPatch(typeof(ScoreCalculation), "CalculateOverallScore", new Type[] {typeof(List<TileSelection>), typeof(List<string>), typeof(List<Item>), typeof(List<HistoricWord>), typeof(List<BossModifier>), typeof(GridData), typeof(int)})]
+    [HarmonyPatch(typeof(ScoreCalculation), "CalculateOverallScore", new Type[] {typeof(List<TileSelection>), typeof(List<string>), typeof(List<Item>), typeof(List<HistoricWord>), typeof(List<BossModifier>), typeof(GridData), typeof(int), typeof(SubmittedWords) })]
     public static class ApplyModdedTileBonuses
     {
         [HarmonyTranspiler]
