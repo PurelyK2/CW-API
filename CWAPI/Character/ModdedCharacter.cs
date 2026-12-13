@@ -3,6 +3,7 @@ using CWAPI.Utilities;
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -10,6 +11,7 @@ using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Splines;
 using UnityEngine.UI;
 using static UnityEngine.Rendering.DebugUI;
 
@@ -17,7 +19,8 @@ namespace CWAPI.Characters;
 
 public abstract class ModdedCharacter : Character
 {
-    public virtual Sprite CharacterSprite => null;
+    public virtual Sprite CharacterSprite { get; set; } = null;
+    public virtual string SpritePath => "";
     public virtual RuntimeAnimatorController CharacterAnimator => null;
     internal bool isUnlocked = false;
     public bool IsUnlocked => CheckUnlocked();
@@ -27,6 +30,41 @@ public abstract class ModdedCharacter : Character
     }
     public ModdedCharacter(string name, string steamAchievementName, string description, Item characterItem, string artFileName, Color uiColorA, Color uiColorB, Vector3 endScreenVictoryOffset, Vector3 endScreenDefeatOffset, List<Type> goodIntroItemTypes, Emotions myEmotion, bool isSecret = false, string secretUnlockCondition = "") : base(name, steamAchievementName, description, characterItem, artFileName, uiColorA, uiColorB, endScreenVictoryOffset, endScreenDefeatOffset, goodIntroItemTypes, myEmotion, isSecret, secretUnlockCondition)
     {
+        if(CharacterSprite == null)
+        {
+            CharacterSprite = LoadSprite();
+        }
+    }
+
+    Sprite LoadSprite(float pixelsPerUnit = 200)
+    {
+        if (SpritePath == "") return Sprite.Create(new Texture2D(1, 1), new Rect(), Vector2.zero);
+
+        Assembly assembly = this.GetType().Assembly;
+
+        using (Stream stream = assembly.GetManifestResourceStream(SpritePath))
+        {
+            if (stream == null)
+            {
+                Debug.LogError($"[CWAPI] Failed to find embedded resource: {SpritePath}");
+                return null;
+            }
+
+            byte[] buffer = new byte[stream.Length];
+            stream.Read(buffer, 0, buffer.Length);
+
+            Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+
+            if (ImageConversion.LoadImage(texture, buffer))
+            {
+                Rect rect = new Rect(0, 0, texture.width, texture.height);
+                Vector2 pivot = new Vector2(0.5f, 0.5f);
+
+                return Sprite.Create(texture, rect, pivot, pixelsPerUnit);
+            }
+        }
+
+        return null;
     }
 
     public override Sprite GetCharacterSprite()

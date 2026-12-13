@@ -12,6 +12,9 @@ using UnityEngine.UI;
 namespace CWAPI.Utilities;
 
 // Make Modded Save Data
+// Add Item Tags, Item Function Tags, And Archetype Exclusion Tags To Expandable Enums
+// Add Custom Curse Types to Expandable Enums
+
 public static class ItemUtils
 {
     public static List<Item> FullItemsList = new List<Item>();
