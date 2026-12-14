@@ -37,7 +37,7 @@ public static class ItemUtils
         }
 
         if (ModdedItems.Count > 0)
-            Log.LogInfo("Modded Items Found: " + string.Join("\n", ModdedItems.Select(item => item.Name + item)));
+            Log.LogInfo("Modded Items Found: " + string.Join("\n", ModdedItems.Select(item => item.Name)));
         else
             Log.LogWarning("No Modded Items Found");
 

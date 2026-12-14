@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal.Internal;
 using UnityEngine.Scripting;
 using static CWAPI.Tiles.ModdedTileType;
 
@@ -23,6 +24,7 @@ public abstract class ModdedItem : Item
 {
     public static ValueTuple<bool, Sprite> ShouldSwapSDF = new(false, null);
     public abstract string SpritePath { get; }
+    public virtual string ItemEmoji => "☐";
     public virtual Sprite ItemSprite { get; private set; }
     public virtual SDFSpriteMetadataAsset ItemSDFSprite { get; private set; }
 
@@ -172,6 +174,41 @@ public abstract class ModdedItem : Item
 
             Log.LogError("Error: Character is null");
             return original; // Safely fall back to the vanilla character if our lookup fails
+        }
+    }
+
+    // Fix Scattering And Reading Off
+    [HarmonyPatch(typeof(Tile), "GetStringRepresentation")]
+    public static class GetModdedItemStringRepresentation
+    {
+        public static bool Prefix(ref Tile __instance, ref string __result, bool forWordValidity)
+        {
+            if(__instance.ScatteredItem != null && __instance.ScatteredItem is ModdedItem item)
+            {
+                if(forWordValidity)
+                {
+                    __result = "!";
+                }
+                else __result = item.Name;
+
+                return false;
+            }
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(DialogueUtility), "FractionFriendlyString", new System.Type[] { typeof(List<Tile>)})]
+    public static class GetEmojiForModdedSticker
+    {
+        public static void Prefix(List<Tile> tiles)
+        {
+            foreach(Tile tile in tiles)
+            {
+                if(tile.ScatteredItem != null && tile.ScatteredItem is ModdedItem item)
+                {
+                    ScatteredItemPools.ScatteredItemEmojis[item.GetType()] = item.ItemEmoji;
+                }
+            }
         }
     }
 }
